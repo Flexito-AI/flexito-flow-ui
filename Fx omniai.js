@@ -4,6 +4,11 @@
  * it never clicks product actions (except the existing All Bots list-view choice), never changes data,
  * never touches portal.css, never sets or removes html.in-iframe.
  *
+ * v16.24 (8 Dec 2026)
+ * - Channel / OAuth hero pages (e.g. WhatsApp QR): the "New Bot" (or Connect / Add) button in the page heading card moves to the side
+ *   (right in LTR, left in RTL) instead of sitting centred above the icon and title. The rule targets any direct action of the card
+ *   header, so every page with the same heading shape gets it.
+ *
  * v16.23 (28 Oct 2026)
  *   - Choose / Send Sub Flow dialog, from the live DOM: the footer's "Selected sub flow or node" block is a float inside
  *     .dialog-footer, which does not contain floats, so the selected card hung out of the footer and touched the dialog edge.
@@ -123,7 +128,7 @@
 (function(){
 'use strict';
 var W=window,D=document,H=D.documentElement;
-var VERSION='16.23';
+var VERSION='16.24';
 if(W.fxOmni&&W.fxOmni.version){
   if(W.fxOmni.version===VERSION){W.fxOmni.on();return}
   /* a different build is running: switch it off cleanly, then this copy takes over */
@@ -493,6 +498,11 @@ var TEMPLATES=function(){
   C(HERO,hc+' .el-card__header')+','+C(HERO,hc+' .card-header')+'{border:0!important;padding:40px 24px 8px!important;font-size:36px!important;line-height:42px!important;font-weight:900!important;letter-spacing:-.02em;color:var(--fxo-ink)!important}',
   C(HERO,hc+' i.svg-icon:not(button *):not(.el-button *)')+'{display:inline-block!important;width:64px!important;height:64px!important;background-color:transparent!important;border-radius:0;box-shadow:none!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;vertical-align:middle;margin:0!important}',
   C(HERO,hc+' :is(.el-card__header,.card-header)')+','+C(HERO,hc+' :is(.el-card__header,.card-header)>div:only-child')+'{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;text-align:center!important}',
+  /* v16.24 · the header action (New Bot / Connect / Add …) sits at the end of the heading card (right in LTR, left in RTL) instead of
+     stacking above the icon and title. Any button that is a direct action of the card header is moved, whatever its markup
+     (.pull-right / .float-right wrapper, or a bare button next to the title), on every hero-style channel / OAuth page. */
+  C(HERO,hc+' :is(.el-card__header,.card-header)')+'{position:relative!important}',
+  C(HERO,hc+' :is(.el-card__header,.card-header) :is(.pull-right,.float-right,.float-end,.ml-auto,.ms-auto)')+','+C(HERO,hc+' :is(.el-card__header,.card-header)>div:only-child>:is(.el-button,button,a.btn,:has(>.el-button,>button))')+','+C(HERO,hc+' :is(.el-card__header,.card-header)>:is(.el-button,button,a.btn,:has(>.el-button,>button))')+'{position:absolute!important;top:24px!important;inset-inline-end:24px!important;inset-inline-start:auto!important;float:none!important;order:0!important;margin:0!important;width:auto!important;transform:none!important;z-index:2}',
   C(HERO,hc+' .el-card__body')+'{padding:8px 24px 40px!important;font-size:16px;line-height:26px;color:var(--fxo-ink-4)}',
   C(HERO,hc+' .card-body>div')+'{display:flex!important;flex-direction:column;align-items:center;gap:18px}',
   C(HERO,hc+' .card-body>div>*')+'{margin:0!important}',
