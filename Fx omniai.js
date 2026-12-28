@@ -4,7 +4,7 @@
  * it never clicks product actions (except the existing All Bots list-view choice), never changes data,
  * never touches portal.css, never sets or removes html.in-iframe.
  *
- * v16.24 (8 Dec 2026)
+ * v16.25 (8 Dec 2026)
  * - Channel / OAuth hero pages (e.g. WhatsApp QR): the "New Bot" (or Connect / Add) button in the page heading card moves to the side
  *   (right in LTR, left in RTL) instead of sitting centred above the icon and title. The rule targets any direct action of the card
  *   header, so every page with the same heading shape gets it.
@@ -128,7 +128,7 @@
 (function(){
 'use strict';
 var W=window,D=document,H=D.documentElement;
-var VERSION='16.24';
+var VERSION='16.25';
 if(W.fxOmni&&W.fxOmni.version){
   if(W.fxOmni.version===VERSION){W.fxOmni.on();return}
   /* a different build is running: switch it off cleanly, then this copy takes over */
@@ -498,7 +498,7 @@ var TEMPLATES=function(){
   C(HERO,hc+' .el-card__header')+','+C(HERO,hc+' .card-header')+'{border:0!important;padding:40px 24px 8px!important;font-size:36px!important;line-height:42px!important;font-weight:900!important;letter-spacing:-.02em;color:var(--fxo-ink)!important}',
   C(HERO,hc+' i.svg-icon:not(button *):not(.el-button *)')+'{display:inline-block!important;width:64px!important;height:64px!important;background-color:transparent!important;border-radius:0;box-shadow:none!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;vertical-align:middle;margin:0!important}',
   C(HERO,hc+' :is(.el-card__header,.card-header)')+','+C(HERO,hc+' :is(.el-card__header,.card-header)>div:only-child')+'{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;text-align:center!important}',
-  /* v16.24 · the header action (New Bot / Connect / Add …) sits at the end of the heading card (right in LTR, left in RTL) instead of
+  /* v16.25 · the header action (New Bot / Connect / Add …) sits at the end of the heading card (right in LTR, left in RTL) instead of
      stacking above the icon and title. Any button that is a direct action of the card header is moved, whatever its markup
      (.pull-right / .float-right wrapper, or a bare button next to the title), on every hero-style channel / OAuth page. */
   C(HERO,hc+' :is(.el-card__header,.card-header)')+'{position:relative!important}',
@@ -1645,7 +1645,7 @@ var launchJob=function(){   /* 360 launcher: mark connected channels and write t
   if(tb.getAttribute('data-fxo-sum')!==sum)tb.setAttribute('data-fxo-sum',sum);
 };
 
-var HIDE_ITEMS=/^(change theme|(delete|remove|export|download)( selected| all)? (users?|contacts?|subscribers?|leads?)( to (csv|excel|xlsx?))?|تغيير (السمة|القالب)|(حذف|إزالة|تصدير|تنزيل) (المستخدمين|جهات الاتصال|المشتركين|العملاء المحتملين)|(שינוי ערכת נושא)|(מחיקה|הסרה|ייצוא|הורדה) (משתמשים|אנשי קשר|מנויים|לידים))$/i;   /* also: no delete / export of contacts anywhere */   /* menu entries removed from the product's menus (FlexiBuilder menu: "Change Theme") */
+var HIDE_ITEMS=/^(change theme|(export|download)( selected| all)? (users?|contacts?|subscribers?|leads?)( to (csv|excel|xlsx?))?|تغيير (السمة|القالب)|(تصدير|تنزيل) (المستخدمين|جهات الاتصال|المشتركين|العملاء المحتملين)|(שינוי ערכת נושא)|(ייצוא|הורדה) (משתמשים|אנשי קשר|מנויים|לידים))$/i;   /* also: no export of contacts anywhere (delete stays visible) */   /* menu entries removed from the product's menus (FlexiBuilder menu: "Change Theme") */
 var hideItemsJob=function(){
   var c=D.querySelectorAll('.el-dropdown-menu__item:not([data-fxo-hideitem]),.el-menu-item:not([data-fxo-hideitem]),.el-submenu__title:not([data-fxo-hideitem]),[role=menuitem]:not([data-fxo-hideitem]),.dropdown-item:not([data-fxo-hideitem]),button:not([data-fxo-hideitem]),.el-button:not([data-fxo-hideitem]),.el-popover li:not([data-fxo-hideitem]),.el-popover a:not([data-fxo-hideitem])');
   for(var i=0;i<c.length;i++){var e=c[i];if(!HIDE_ITEMS.test((e.textContent||'').replace(/\s+/g,' ').trim()))continue;
@@ -1655,7 +1655,7 @@ var hideItemsJob=function(){
   }
 };
 
-/* Contacts list: hide the icon-only Export (download) and Delete (trash) toolbar buttons. The page is recognised by its own
+/* Contacts list: hide the icon-only Export (download) toolbar button; Delete stays visible. The page is recognised by its own
    controls (Create New User / Bulk Action / "Last user interaction"), so delete buttons on other pages are untouched. */
 var contactsToolsJob=function(){
   if(Date.now()-(contactsToolsJob.t||0)<300){clearTimeout(contactsToolsJob.q);contactsToolsJob.q=setTimeout(function(){if(S.on)contactsToolsJob()},320);return}
@@ -1673,7 +1673,7 @@ var contactsToolsJob=function(){
       if(b.closest('table,.el-table,.el-table__body,tbody'))continue;                   /* not row actions inside the list */
       var sig=(b.innerHTML||'')+' '+(b.getAttribute('title')||'')+' '+(b.getAttribute('aria-label')||'');
       [b,b.parentElement].forEach(function(x){var id=x&&x.getAttribute&&x.getAttribute('aria-describedby');var tip=id&&D.getElementById(id);if(tip)sig+=' '+tip.textContent;if(x&&x.getAttribute)sig+=' '+(x.getAttribute('title')||'')+' '+(x.getAttribute('data-original-title')||'')+' '+(x.getAttribute('content')||'')});   /* tooltip text: "Export" / "Delete" */
-      if(/download|export|trash|delete|remove|bin\b|el-icon-delete|fa-trash|fa-download|cloud-download|file-export/i.test(sig)){
+      if(/download|export|fa-download|cloud-download|file-export/i.test(sig)){
         b.setAttribute('data-fxo-hideitem',b.style.getPropertyValue('display')+'|'+b.style.getPropertyPriority('display'));b.style.setProperty('display','none','important');
       }
     }
