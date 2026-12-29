@@ -2,6 +2,11 @@
 
 Newest first. Times are UTC. This repository is public, so entries are short; details are in the project files.
 
+## 2026-12-29 22:33 · Thread "Save Mini-CRM design fixes handoff"
+
+- **Done:** opened the project's status card, "Status: RD - Flexito OmniAI", in the Planner plan "ENG · OPS · Sprint Board", because none existed.
+- **Open and next step:** as in the entry below.
+
 ## 2026-12-29 22:32 · Thread "Save Mini-CRM design fixes handoff"
 
 - **Done:** read the handoff of the Mini-CRM design fixes of 2026-10-22 and saved a summary in the project files (`mini-crm-handoff-2026-12-29/SUMMARY.md`) and in the project memory. No code or setting was changed.
